@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: hello-rs
+  labels:
+    app: hello # labels for the ReplicaSet
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: hello # selects pods with label app=hello
+  template:
+    metadata:
+      labels:
+        app: hello # labels for the pods
+    spec:
+      containers:
+        - name: hello-app
+          image: nginxdemos/hello
+          ports:
+            - containerPort: 80 

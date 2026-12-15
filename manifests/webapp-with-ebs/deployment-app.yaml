@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name:  usermgmt-webapp
+  labels:
+    name: usermgmt-webapp
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      name: usermgmt-webapp
+  # strategy:
+  #   rollingUpdate:
+  #     maxSurge: 1 
+  #     maxUnavailable: 1
+  #   type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        name: usermgmt-webapp
+    spec:
+      initContainers:
+      - name: init-db
+        image: busybox
+        command: ['sh', '-c', 'echo "Initializing database..." && sleep 5']
+      containers:
+      - image: nginxdemos/hello # TBD
+        name: usermgmt-webapp
+        imagePullPolicy: Always
+        env:
+        - name:  DB_HOSTNAME
+          value:  "mysql"
+        - name:  DB_PORT
+          value:  "3306"   
+        - name: DB_NAME
+          value: "webappdb"
+        - name: DB_PASSWORD
+          value: "dbpassword11"
+        - name: DB_USERNAME
+          value: "root"
+        ports:
+        - containerPort:  8080
+          name:  my-name

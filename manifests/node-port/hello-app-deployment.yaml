@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hello-deployment
+  labels:
+    app: hello-deployment # labels for the Deployment
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: hello-deployment # selects pods with label app=hello-deployment
+  template:
+    metadata:
+      labels:
+        app: hello-deployment # labels for the pods
+    spec:
+      containers:
+        - name: hello-app
+          image: nginxdemos/hello
+          ports:
+            - containerPort: 80 
