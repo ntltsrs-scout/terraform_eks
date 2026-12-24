@@ -16,10 +16,8 @@ variable "owner" {
   default     = "ntserashchuk"
 }
 
-
-variable "instance_keypair" {
-  description = "The key pair name for SSH access to the EC2 instances."
+variable "domain_name" {
+  description = "The domain name for the application."
   type        = string
-  default     = "ntserashchuk-key"
+  default     = "ntserashchuk.s24-playground.s24cloud.net"
 }
-

@@ -1,0 +1,11 @@
+{
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.patterns": {
+    "*.tf": "${capture}.*.tf",
+  //  "iam.role.*.tf": "iam.group.${capture}.tf, iam.user.${capture}.tf, iam.group-and-user.${capture}.tf, iam.policy.${capture}.tf",
+   // "eks.cluster-role.*.tf": "eks.cluster-role.${capture}.tf",
+    //"kubernetes.configmap.tf": "kubernetes.${capture}.tf",
+    "iam.role.*.tf": "iam.*${capture}.tf, kubernetes.*${capture}.tf, eks.*${capture}.tf",
+    "kubernetes.node-port-service.*.tf": "kubernetes.*${capture}.tf",
+  }
+}

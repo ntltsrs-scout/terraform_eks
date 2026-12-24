@@ -21,11 +21,11 @@ terraform {
   required_version = ">= 1.11, < 2.0"
 
   backend "s3" {
-    bucket         = "ntserashchuk-terraform-state"
-    key            = "eks-lbc/terraform.tfstate"
-    region         = "eu-west-1"
-    use_lockfile   = true
-    profile        = "default"
+    bucket       = "ntserashchuk-terraform-state"
+    key          = "eks-ingress/terraform.tfstate"
+    region       = "eu-west-1"
+    use_lockfile = true
+    profile      = "default"
   }
 }
 

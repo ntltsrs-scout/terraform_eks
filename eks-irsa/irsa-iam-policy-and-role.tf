@@ -1,5 +1,5 @@
 resource "aws_iam_role" "irsa_iam_role" {
-  name = "${var.cluster_name}-irsa-role"
+  name = "${data.aws_eks_cluster.eks_cluster.name}-irsa-role"
 
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
@@ -7,12 +7,12 @@ resource "aws_iam_role" "irsa_iam_role" {
       {
         Effect = "Allow"
         Principal = {
-          Federated = aws_iam_openid_connect_provider.oidc_provider.arn
+          Federated = data.aws_iam_openid_connect_provider.oidc_provider.arn
         }
         Action = "sts:AssumeRoleWithWebIdentity"
         Condition = {
           StringEquals = {
-            "${replace(aws_iam_openid_connect_provider.oidc_provider.url, "https://", "")}:sub" = "system:serviceaccount:default:irsa-demo-sa"
+            "${replace(data.aws_iam_openid_connect_provider.oidc_provider.url, "https://", "")}:sub" = "system:serviceaccount:default:irsa-demo-sa"
           }
         }
       }
@@ -21,7 +21,7 @@ resource "aws_iam_role" "irsa_iam_role" {
 
   tags = merge(
     {
-      Name = "${var.cluster_name}-irsa-role"
+      Name = "${data.aws_eks_cluster.eks_cluster.name}-irsa-role"
     },
     local.common_tags
   )

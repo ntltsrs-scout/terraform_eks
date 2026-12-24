@@ -3,7 +3,7 @@ resource "aws_iam_policy" "lbc_iam_policy" {
   path        = "/"
   description = "IAM policy for AWS Load Balancer Controller"
 
-  policy      = data.http.lbc_iam_policy.response_body
+  policy = data.http.lbc_iam_policy.response_body
 }
 
 output "lbc_iam_policy_arn" {
